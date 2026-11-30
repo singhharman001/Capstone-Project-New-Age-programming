@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduPredictAI | Student Performance Intelligence</title>
+  <style>
+    :root{--navy:#10233f;--teal:#20a6ad;--blue:#2c70b7;--bg:#f4f7fb;--muted:#718096;--line:#e5ebf2}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:#172b46}
+    .layout{display:flex;min-height:100vh;align-items:flex-start}.sidebar{position:sticky;top:0;align-self:flex-start;width:235px;height:100vh;overflow:hidden;background:var(--navy);color:#dce8f5;padding:28px 18px;flex-shrink:0}
+    .brand{font-size:19px;font-weight:800;color:white;margin:4px 8px 5px}.sub{font-size:11px;color:#92afc9;margin:0 8px 36px;letter-spacing:1.5px}
+    .nav{display:block;width:100%;padding:12px 14px;margin:6px 0;border:0;border-radius:9px;background:transparent;color:#b9c9db;text-align:left;font:inherit;font-size:14px;cursor:pointer}.nav:hover,.nav:focus-visible{background:#1a3454;color:#fff;outline:none}.nav.active{background:#1d3a5e;color:#fff;border-left:3px solid #38c2c6}
+    .sidefoot{font-size:11px;color:#8ca6c1;margin:42px 8px}.main{flex:1;min-width:0;padding:30px 34px}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.eyebrow{font-size:11px;color:var(--teal);font-weight:800;letter-spacing:1.6px}
+    h1{font-size:27px;margin:7px 0 5px;color:var(--navy)}.muted{color:var(--muted);font-size:13px}
+    .user{background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:13px}
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:15px;margin:22px 0}
+    .card,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 3px 12px #1b36500a}
+    .metric{font-size:27px;font-weight:800;color:var(--navy);margin:10px 0 4px}.metric-label{font-size:12px;color:var(--muted)}
+    .accent{width:34px;height:4px;background:var(--teal);border-radius:5px}.two{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+    .panel h3{margin:0 0 15px;font-size:16px}.toolbar{display:flex;gap:10px;justify-content:space-between;margin:20px 0 12px;flex-wrap:wrap}
+    input,select{border:1px solid #dce4ed;border-radius:9px;padding:11px 12px;background:white;color:#263b54;font:inherit;font-size:13px}
+    input[type=search]{min-width:220px}.btn{display:inline-block;border:0;border-radius:9px;background:var(--teal);color:#fff;padding:11px 16px;font-weight:700;line-height:1.3;text-decoration:none;cursor:pointer}
+    .btn.secondary{background:#eaf4f6;color:#177b83}.btn.danger{background:#fff0f0;color:#b73b3b;padding:7px 10px}
+    table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:#718096;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:12px 9px;border-bottom:1px solid var(--line)}
+    td{padding:13px 9px;border-bottom:1px solid #eef2f6}tr:last-child td{border-bottom:0}
+    .pill{padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800}.HIGH{background:#fff0ee;color:#c34d40}.MEDIUM{background:#fff6df;color:#9a7012}.LOW{background:#e6f7ef;color:#23845a}
+    .barrow{display:grid;grid-template-columns:100px 1fr 35px;gap:10px;align-items:center;margin:14px 0;font-size:12px}
+    .track{height:9px;background:#edf1f6;border-radius:8px;overflow:hidden}.fill{height:100%;background:var(--teal);border-radius:8px}
+    .riskline{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+    .filters{display:flex;gap:9px;flex-wrap:wrap}.filters select{min-width:145px}.analytics-metrics{grid-template-columns:repeat(3,minmax(120px,1fr));margin:15px 0}
+    .mini-card{border:1px solid var(--line);border-radius:12px;padding:14px}.mini-card strong{display:block;color:var(--navy);font-size:22px;margin-bottom:4px}
+    .support-list{display:grid;gap:12px}.support-card{padding:16px;border:1px solid var(--line);border-left:4px solid #d96d62;border-radius:12px;background:#fff}
+    .support-card.MEDIUM{border-left-color:#e6a33d;background:#fff}.support-card.HIGH{background:#fff}.support-title{display:flex;justify-content:space-between;gap:12px;align-items:center}
+    .report-meta{display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:12px;margin:18px 0}
+    .report-meta>div{background:#f5f8fb;border-radius:10px;padding:14px}.report-meta strong{display:block;font-size:21px;color:var(--navy)}
+    .section-heading{margin:24px 0 10px}
+    .modal{position:fixed;inset:0;background:#10233f77;display:none;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}
+    .dialog{background:#fff;width:min(650px,100%);border-radius:16px;padding:24px;max-height:90vh;overflow:auto}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:12px;color:#66788e;margin:0 0 6px}.field input{width:100%}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .notice{font-size:12px;color:#64748b;margin-top:12px;line-height:1.5}.empty{text-align:center;color:#718096;padding:30px}
+    .main.single-view>.top,.main.single-view>.cards,.main.single-view>#footer{display:none}
+    .main.single-view>#overviewGrid{display:block}
+    .main.single-view>#overviewGrid>.panel:not(.selected-view-panel){display:none}
+    .main.single-view>#overviewGrid>.selected-view-panel{min-height:calc(100vh - 60px)}
+    .main.single-view>#insights:not(.selected-view-panel){display:none}
+    .main.single-view>#insights.selected-view-panel{display:block;min-height:calc(100vh - 60px)}
+    #supportQueue{display:none}
+    .main.single-view>#supportQueue.selected-view-panel{display:block;min-height:calc(100vh - 60px)}
+    @media(max-width:950px){.sidebar{width:190px;padding:22px 14px}.sub{margin-bottom:24px}.nav{padding:9px 12px;margin:4px 0}.sidefoot{margin:24px 8px}.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+    @media(max-width:650px){.layout{display:block}.sidebar{position:sticky;top:0;z-index:5;width:auto;height:auto;max-height:none;overflow:visible;padding:14px}.sub{margin-bottom:12px}.side-nav{display:flex;flex-wrap:wrap}.nav{width:auto;padding:9px;margin:3px;font-size:12px}.sidefoot{display:none}.main{padding:20px 14px}.cards{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.top{align-items:flex-start}}
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><div class="brand">EduPredict<span style="color:#35c1c5">AI</span></div><div class="sub">STUDENT INTELLIGENCE</div>
+    <nav class="side-nav" aria-label="Dashboard sections">
+      <button class="nav active" type="button" data-view="dashboard">▦ &nbsp; Dashboard</button>
+      <button class="nav" type="button" data-view="directory">▤ &nbsp; Student Directory</button>
+      <button class="nav" type="button" data-view="analytics">◷ &nbsp; Performance Analytics</button>
+      <button class="nav" type="button" data-view="at-risk">⚑ &nbsp; At-Risk Students</button>
+      <button class="nav" type="button" data-view="insights">▧ &nbsp; Reports & Insights</button>
+    </nav>
+    <div class="sidefoot">Kotlin-powered demo<br>Academic Support System</div></aside>
+  <main class="main" id="appMain">
+    <div class="top"><div><div class="eyebrow">OVERVIEW / DASHBOARD</div><h1>Student Performance Dashboard</h1><div class="muted">Monitor academic progress and identify students who may need support.</div></div><div class="user">● &nbsp; Faculty Admin</div></div>
+    <section class="cards" id="summaryCards">
+      <div class="card"><div class="accent"></div><div class="metric" id="total">—</div><div class="metric-label">Total Students</div></div>
+      <div class="card"><div class="accent" style="background:#347bbd"></div><div class="metric" id="avgmarks">—</div><div class="metric-label">Average Score</div></div>
+      <div class="card"><div class="accent" style="background:#e6a33d"></div><div class="metric" id="avgatt">—</div><div class="metric-label">Average Attendance</div></div>
+      <div class="card"><div class="accent" style="background:#d96d62"></div><div class="metric" id="high">—</div><div class="metric-label">High-Risk Alerts</div></div>
+    </section>
+    <section class="two" id="overviewGrid">
+      <div class="panel" id="directory"><h3><span id="directoryLabel">Student Directory</span> <span class="muted" id="count"></span></h3>
+        <div class="toolbar"><div class="filters"><input id="search" type="search" placeholder="Search name, ID or class..."><select id="riskFilter" aria-label="Filter by risk"><option value="">All risk levels</option><option value="HIGH">High risk</option><option value="MEDIUM">Medium risk</option><option value="LOW">Low risk</option></select><select id="classFilter" aria-label="Filter by class"><option value="">All classes</option></select></div><button class="btn" id="addBtn">＋ Add Student</button></div>
+        <div style="overflow:auto"><table><thead><tr><th>Student</th><th>Attendance</th><th>Marks</th><th>Assignments</th><th>Study/day</th><th>Band</th><th>Risk</th><th>Action</th></tr></thead><tbody id="studentRows"><tr><td colspan="8">Loading records...</td></tr></tbody></table></div>
+        <div id="studentDetails" class="notice">Select a student row to view their prediction factors and recommendation.</div>
+      </div>
+      <div class="panel" id="analytics"><h3>Performance Analytics</h3><div class="muted">Cohort averages and learning indicators, calculated from current student records.</div>
+        <div class="cards analytics-metrics">
+          <div class="mini-card"><strong id="avgAssignments">—</strong><span class="muted">Average assignment completion</span></div>
+          <div class="mini-card"><strong id="avgStudy">—</strong><span class="muted">Average study hours/day</span></div>
+          <div class="mini-card"><strong id="attendanceBelowTarget">—</strong><span class="muted">Attendance below 75%</span></div>
+          <div class="mini-card"><strong id="assignmentsBelowTarget">—</strong><span class="muted">Assignments below 70%</span></div>
+          <div class="mini-card"><strong id="lowStudyHours">—</strong><span class="muted">Study below 2 hours/day</span></div>
+        </div>
+        <h3 class="section-heading">Performance bands</h3><div id="bandDistribution"></div>
+        <h3 class="section-heading">Class comparison</h3>
+        <div style="overflow:auto"><table><thead><tr><th>Class</th><th>Students</th><th>Average marks</th><th>Average attendance</th></tr></thead><tbody id="classRows"></tbody></table></div>
+      </div>
+    </section>
+    <section class="panel" id="supportQueue"><h3>Academic Support Queue</h3><div class="muted" id="supportCount">Students with high or medium risk are prioritized for follow-up.</div><div id="supportList" class="support-list" style="margin-top:18px"></div></section>
+    <section class="panel" id="insights" style="margin-top:16px"><h3>Reports & Insights</h3><div class="muted">Export a complete student report with attendance, marks, assignment completion, study hours, performance bands, risk factors, and recommendations.</div>
+      <div class="report-meta"><div><strong id="reportCount">—</strong><span class="muted">Students in report</span></div><div><strong id="reportHigh">—</strong><span class="muted">High-risk cases</span></div><div><strong id="reportMedium">—</strong><span class="muted">Medium-risk cases</span></div></div>
+      <a class="btn" href="http://localhost:8080/api/reports/students.csv">Download student report (CSV)</a>
+      <h3 class="section-heading">How the prediction works</h3><div class="muted">Weighted score: marks 50% · attendance 25% · assignment completion 15% · study hours 10%. High risk is flagged below 75% attendance or 50% marks; medium risk is flagged when attendance is below 85%, marks below 65%, assignments below 70%, or study time below 2 hours/day.</div>
+    </section>
+    <div class="muted" id="footer" style="margin-top:18px">EduPredictAI · Kotlin backend API · Demo data resets when the server restarts.</div>
+  </main>
+</div>
+<div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><div><div class="eyebrow">NEW RECORD</div><h2 style="margin:5px 0">Add Student</h2></div><button class="btn secondary" id="closeBtn">✕</button></div>
+<form id="studentForm"><div class="formgrid">
+<div class="field"><label>Student name *</label><input name="name" required placeholder="e.g. Riya Sharma"></div>
+<div class="field"><label>Student ID (optional)</label><input name="studentId" placeholder="e.g. STU-1006"></div>
+<div class="field"><label>Class</label><input name="className" value="Class 10-A"></div>
+<div class="field"><label>Attendance (%)</label><input name="attendance" type="number" min="0" max="100" step="0.1" required value="85"></div>
+<div class="field"><label>Assessment marks (%)</label><input name="marks" type="number" min="0" max="100" step="0.1" required value="75"></div>
+<div class="field"><label>Assignment completion (%)</label><input name="assignmentCompletion" type="number" min="0" max="100" step="0.1" required value="80"></div>
+<div class="field"><label>Study hours per day</label><input name="studyHours" type="number" min="0" max="24" step="0.1" required value="3"></div>
+</div><p id="formError" style="color:#c34d40;font-size:12px"></p><button class="btn" type="submit">Save & Predict Performance</button></form>
+</div></div>
+<script src="edupredict.js"></script>
+</body></html>
