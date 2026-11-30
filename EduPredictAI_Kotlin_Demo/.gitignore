@@ -1,0 +1,7 @@
+.gradle/
+build/
+**/build/
+backend/data/
+.idea/
+.vscode/
+*.iml
